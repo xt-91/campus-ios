@@ -10,6 +10,16 @@ struct HomeworkView: View {
     @State private var tab = 0
 
     private var urgentMs: Int64 = 48 * 3600 * 1000
+
+    init(works: Binding<[CourseWork]>, isSyncing: Binding<Bool>,
+         onSync: @escaping () -> Void, onOpenLogin: @escaping () -> Void,
+         onDelete: @escaping (String) -> Void) {
+        self._works = works
+        self._isSyncing = isSyncing
+        self.onSync = onSync
+        self.onOpenLogin = onOpenLogin
+        self.onDelete = onDelete
+    }
     private var visibleWorks: [CourseWork] {
         let now = Int64(Date().timeIntervalSince1970 * 1000)
         let filtered = works.filter { $0.isPractice == (tab == 1) }

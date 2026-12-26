@@ -273,7 +273,7 @@ enum NextClassFinder {
                     if line.hasPrefix("【班级】") {
                         detail += "上课班级：" + line.replacingOccurrences(of: "【班级】", with: "")
                     } else {
-                        let segs = line.split(separator: CharacterSet(charactersIn: "·、|,，/"))
+                        let segs = line.components(separatedBy: CharacterSet(charactersIn: "·、|,，/"))
                         for seg in segs {
                             let s = seg.trimmingCharacters(in: .whitespacesAndNewlines)
                             if s.isEmpty { continue }
