@@ -7,9 +7,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Build unsigned
         run: |
-          xcodebuild -project CampusGongyi.xcodeproj -target CampusGongyi -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          xcodebuild -project CampusGongyi.xcodeproj -target CampusGongyi -configuration Release -sdk iphoneos SYMROOT="$PWD/build" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+          APP=$(find build -name CampusGongyi.app -type d | head -1)
           mkdir -p out/Payload
-          cp -R build/Build/Products/Release-iphoneos/CampusGongyi.app out/Payload/
+          cp -R "$APP" out/Payload/
           (cd out && zip -qry ../CampusGongyi-unsigned.ipa Payload)
       - uses: actions/upload-artifact@v4
         with:
