@@ -1,0 +1,119 @@
+name: Build CampusGongyi iOS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      - name: Locate Xcode project
+        run: |
+          if [ -f CampusGongyi.xcodeproj/project.pbxproj ]; then
+            echo "ROOT=." >> "$GITHUB_ENV"
+          elif [ -f campus-app-gongyi-ios/CampusGongyi.xcodeproj/project.pbxproj ]; then
+            echo "ROOT=campus-app-gongyi-ios" >> "$GITHUB_ENV"
+          else
+            echo "CampusGongyi.xcodeproj not found" >&2
+            exit 1
+          fi
+
+      # ---------- 模式 A：未签名 IPA（无需开发者账号，下载后用 Sideloadly 等签名安装） ----------
+      - name: Build unsigned
+        if: ${{ secrets.P12_BASE64 == '' || secrets.MOBILEPROVISION_BASE64 == '' }}
+        run: |
+          set -e
+          xcodebuild -project "$ROOT/CampusGongyi.xcodeproj" \
+            -target CampusGongyi \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+          mkdir -p out/Payload
+          cp -R build/Build/Products/Release-iphoneos/CampusGongyi.app out/Payload/
+          (cd out && zip -qry "../CampusGongyi-unsigned.ipa" Payload)
+
+      - name: Upload unsigned IPA
+        if: ${{ secrets.P12_BASE64 == '' || secrets.MOBILEPROVISION_BASE64 == '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: CampusGongyi-unsigned
+          path: CampusGongyi-unsigned.ipa
+          retention-days: 90
+
+      # ---------- 模式 B：Ad Hoc 签名 IPA（配置 Secrets 后自动启用） ----------
+      - name: Import certificate and profile
+        if: ${{ secrets.P12_BASE64 != '' && secrets.MOBILEPROVISION_BASE64 != '' }}
+        env:
+          P12_BASE64: ${{ secrets.P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          MP_BASE64: ${{ secrets.MOBILEPROVISION_BASE64 }}
+          KC_PASS: buildpass
+        run: |
+          set -e
+          echo "$P12_BASE64" | base64 --decode > cert.p12
+          echo "$MP_BASE64" | base64 --decode > profile.mobileprovision
+          security create-keychain -p "$KC_PASS" build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p "$KC_PASS" build.keychain
+          security import cert.p12 -k build.keychain -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KC_PASS" build.keychain
+          UUID=$(security cms -D -i profile.mobileprovision | plutil -extract UUID raw -)
+          mkdir -p "$HOME/Library/MobileDevice/Provisioning Profiles"
+          cp profile.mobileprovision "$HOME/Library/MobileDevice/Provisioning Profiles/$UUID.mobileprovision"
+          echo "PROFILE_UUID=$UUID" >> "$GITHUB_ENV"
+
+      - name: Archive and export signed IPA
+        if: ${{ secrets.P12_BASE64 != '' && secrets.MOBILEPROVISION_BASE64 != '' }}
+        env:
+          TEAM_ID: ${{ secrets.TEAM_ID }}
+        run: |
+          set -e
+          xcodebuild -project "$ROOT/CampusGongyi.xcodeproj" \
+            -scheme CampusGongyi \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            -archivePath build/CampusGongyi.xcarchive \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="iPhone Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_UUID" \
+            archive
+          cat > ExportOptions.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>ad-hoc</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>provisioningProfiles</key>
+            <dict>
+              <key>com.abnu.campus.gongyi</key>
+              <string>$PROFILE_UUID</string>
+            </dict>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath build/CampusGongyi.xcarchive \
+            -exportPath out \
+            -exportOptionsPlist ExportOptions.plist
+
+      - name: Upload signed IPA
+        if: ${{ secrets.P12_BASE64 != '' && secrets.MOBILEPROVISION_BASE64 != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: CampusGongyi-AdHoc
+          path: out/*.ipa
+          retention-days: 90
