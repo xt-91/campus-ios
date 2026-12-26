@@ -124,7 +124,7 @@ enum CasScheduleFetcher {
             if let grid = grids[w] {
                 weeks.append(WeekData(week: w, grid: grid))
                 for r in 1..<grid.count {
-                    total += grid[r].dropFirst().reduce(0) { $0 + courseCount($1) }
+                    total += grid[r].dropFirst().reduce(0) { $0 + ScheduleKit.courseCount($1) }
                 }
             }
         }
