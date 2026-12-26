@@ -1,0 +1,298 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1000000000000000000001 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000001 /* App.swift */; };
+		A1000000000000000000002 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002 /* Models.swift */; };
+		A1000000000000000000003 /* LocalStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000003 /* LocalStore.swift */; };
+		A1000000000000000000004 /* BigInt.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000004 /* BigInt.swift */; };
+		A1000000000000000000005 /* CasScheduleFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005 /* CasScheduleFetcher.swift */; };
+		A1000000000000000000006 /* RemoteGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000006 /* RemoteGate.swift */; };
+		A1000000000000000000007 /* HomeworkFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000007 /* HomeworkFetcher.swift */; };
+		A1000000000000000000008 /* ScheduleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000008 /* ScheduleView.swift */; };
+		A1000000000000000000009 /* HomeworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000009 /* HomeworkView.swift */; };
+		A100000000000000000000A /* WaterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000A /* WaterView.swift */; };
+		A100000000000000000000B /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000B /* AboutView.swift */; };
+		A100000000000000000000C /* DisclaimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000C /* DisclaimerView.swift */; };
+		A100000000000000000000D /* CoupleSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000D /* CoupleSettingsView.swift */; };
+		A100000000000000000000E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000E /* Assets.xcassets */; };
+		A100000000000000000000F /* donate_qr.png in Resources */ = {isa = PBXBuildFile; fileRef = A200000000000000000000F /* donate_qr.png */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		A2000000000000000000001 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		A2000000000000000000002 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		A2000000000000000000003 /* LocalStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStore.swift; sourceTree = "<group>"; };
+		A2000000000000000000004 /* BigInt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BigInt.swift; sourceTree = "<group>"; };
+		A2000000000000000000005 /* CasScheduleFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CasScheduleFetcher.swift; sourceTree = "<group>"; };
+		A2000000000000000000006 /* RemoteGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteGate.swift; sourceTree = "<group>"; };
+		A2000000000000000000007 /* HomeworkFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeworkFetcher.swift; sourceTree = "<group>"; };
+		A2000000000000000000008 /* ScheduleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleView.swift; sourceTree = "<group>"; };
+		A2000000000000000000009 /* HomeworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeworkView.swift; sourceTree = "<group>"; };
+		A200000000000000000000A /* WaterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaterView.swift; sourceTree = "<group>"; };
+		A200000000000000000000B /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		A200000000000000000000C /* DisclaimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisclaimerView.swift; sourceTree = "<group>"; };
+		A200000000000000000000D /* CoupleSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoupleSettingsView.swift; sourceTree = "<group>"; };
+		A200000000000000000000E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A200000000000000000000F /* donate_qr.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = donate_qr.png; sourceTree = "<group>"; };
+		A2000000000000000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A2000000000000000000011 /* CampusGongyi.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CampusGongyi.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A3000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A4000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				A4000000000000000000002 /* CampusGongyi */,
+				A4000000000000000000003 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A4000000000000000000002 /* CampusGongyi */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000001 /* App.swift */,
+				A2000000000000000000002 /* Models.swift */,
+				A2000000000000000000003 /* LocalStore.swift */,
+				A2000000000000000000004 /* BigInt.swift */,
+				A2000000000000000000005 /* CasScheduleFetcher.swift */,
+				A2000000000000000000006 /* RemoteGate.swift */,
+				A2000000000000000000007 /* HomeworkFetcher.swift */,
+				A2000000000000000000008 /* ScheduleView.swift */,
+				A2000000000000000000009 /* HomeworkView.swift */,
+				A200000000000000000000A /* WaterView.swift */,
+				A200000000000000000000B /* AboutView.swift */,
+				A200000000000000000000C /* DisclaimerView.swift */,
+				A200000000000000000000D /* CoupleSettingsView.swift */,
+				A200000000000000000000E /* Assets.xcassets */,
+				A200000000000000000000F /* donate_qr.png */,
+				A2000000000000000000010 /* Info.plist */,
+			);
+			path = CampusGongyi;
+			sourceTree = "<group>";
+		};
+		A4000000000000000000003 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A2000000000000000000011 /* CampusGongyi.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A5000000000000000000001 /* CampusGongyi */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A7000000000000000000002 /* Build configuration list for PBXNativeTarget "CampusGongyi" */;
+			buildPhases = (
+				A6000000000000000000001 /* Sources */,
+				A6000000000000000000002 /* Frameworks */,
+				A6000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CampusGongyi;
+			productName = CampusGongyi;
+			productReference = A2000000000000000000011 /* CampusGongyi.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A5100000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					A5000000000000000000001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = A7000000000000000000001 /* Build configuration list for PBXProject "CampusGongyi" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = A4000000000000000000001;
+			productRefGroup = A4000000000000000000003 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A5000000000000000000001 /* CampusGongyi */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A6000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A100000000000000000000E /* Assets.xcassets in Resources */,
+				A100000000000000000000F /* donate_qr.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A6000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1000000000000000000001 /* App.swift in Sources */,
+				A1000000000000000000002 /* Models.swift in Sources */,
+				A1000000000000000000003 /* LocalStore.swift in Sources */,
+				A1000000000000000000004 /* BigInt.swift in Sources */,
+				A1000000000000000000005 /* CasScheduleFetcher.swift in Sources */,
+				A1000000000000000000006 /* RemoteGate.swift in Sources */,
+				A1000000000000000000007 /* HomeworkFetcher.swift in Sources */,
+				A1000000000000000000008 /* ScheduleView.swift in Sources */,
+				A1000000000000000000009 /* HomeworkView.swift in Sources */,
+				A100000000000000000000A /* WaterView.swift in Sources */,
+				A100000000000000000000B /* AboutView.swift in Sources */,
+				A100000000000000000000C /* DisclaimerView.swift in Sources */,
+				A100000000000000000000D /* CoupleSettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A7000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A7000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A7000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CampusGongyi/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abnu.campus.gongyi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A7000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = CampusGongyi/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abnu.campus.gongyi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A7000000000000000000001 /* Build configuration list for PBXProject "CampusGongyi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A7000000000000000000011 /* Debug */,
+				A7000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A7000000000000000000002 /* Build configuration list for PBXNativeTarget "CampusGongyi" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A7000000000000000000021 /* Debug */,
+				A7000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A5100000000000000000001 /* Project object */;
+}
